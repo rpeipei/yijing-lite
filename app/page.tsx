@@ -1,7 +1,7 @@
 "use client";
 <InstallPWAButton />
 import InstallPWAButton from "./components/InstallPWAButton";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { TRIGRAMS, type TrigramKey } from "@/lib/trigrams";
 import { getHexagramId } from "@/lib/map";
@@ -11,7 +11,8 @@ import { getHexagramById } from "@/lib/hexagrams";
 type Picked = { upper: TrigramKey | null; lower: TrigramKey | null };
 
 export default function HomePage() {
- const [big, setBig] = useState(false);
+ const [mounted, setMounted] = useState(false);
+useEffect(() => setMounted(true), []);
   const router = useRouter();
 
 const todayHexId = useMemo(() => {
@@ -44,9 +45,7 @@ const todayReminder = useMemo(() => {
   // 假設你的資料結構類似：
   // hex.advice 或 hex.actions 或 hex.tips 是 string[]
   const list =
-    hex.advice ??
     hex.actions ??
-    hex.tips ??
     [];
 
   return list.length > 0 ? list[0] : "";

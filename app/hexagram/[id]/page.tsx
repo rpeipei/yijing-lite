@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { getHexagramById } from "@/lib/hexagrams";
-import { trigramLabel } from "@/lib/trigrams";
+import { trigramLabel, type TrigramKey } from "@/lib/trigrams";
 import { buildShareText, copyToClipboard } from "@/lib/share";
 import { isFavorite, toggleFavorite } from "@/lib/storage";
 
@@ -44,16 +44,18 @@ export default function HexagramPage() {
   }
 
   async function onCopy() {
-    const text = buildShareText(hex);
-    const ok = await copyToClipboard(text);
-    setCopied(ok ? "已複製到剪貼簿" : "複製失敗（請手動選取）");
-    setTimeout(() => setCopied(""), 2000);
-  }
+  if (!hex) return;
+  const text = buildShareText(hex);
+  const ok = await copyToClipboard(text);
+  setCopied(ok ? "已複製到剪貼簿" : "複製失敗（請手動選取）");
+  setTimeout(() => setCopied(""), 2000);
+}
 
-  function onToggleFav() {
-    toggleFavorite(hex.id);
-    setFav(isFavorite(hex.id));
-  }
+function onToggleFav() {
+  if (!hex) return;
+  toggleFavorite(hex.id);
+  setFav(isFavorite(hex.id));
+}
 
   return (
     <div className="container">
@@ -79,7 +81,7 @@ export default function HexagramPage() {
         {hex.name}
       </h1>
       <p className="p">
-        上卦：{trigramLabel(hex.upper)}　|　下卦：{trigramLabel(hex.lower)}
+        上卦：{trigramLabel(hex.upper as TrigramKey)}　|　下卦：{trigramLabel(hex.lower as TrigramKey)}
       </p>
 
       <div className="kv">{hex.keywords.map((k) => <span key={k}>{k}</span>)}</div>

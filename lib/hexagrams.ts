@@ -1,5 +1,27 @@
-export const HEXAGRAMS = [
-{
+// =======================
+// Hexagram 型別定義
+// =======================
+export type Hexagram = {
+  id: number;
+  name: string;
+  upper: string;
+  lower: string;
+  keywords: string[];
+  overall: string;
+  aspects: {
+    relationships: string;
+    wealth: string;
+    career: string;
+    health: string;
+  };
+  actions: string[];
+};
+
+// =======================
+// 64 卦資料
+// =======================
+export const HEXAGRAMS: Hexagram[] = [
+  {
   id: 1,
   name: "乾為天",
   upper: "乾",
